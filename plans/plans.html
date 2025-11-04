@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Plans</title>
+</head>
+<style>
+    body {
+  font-family: "Segoe UI", sans-serif;
+  background: #0d1b2a;
+  color: #ffffff;
+  text-align: center;
+  justify-content: start;
+  padding: 106px;
+  margin: 106px;
+}
+
+header {
+  background: #1b263b;
+  padding: 20px;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #00b4d8;
+}
+
+.intro {
+  padding: 100px 200px;
+  animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  background: #1b263b;
+  padding: 20px;
+  font-size: 14px;
+  color: #adb5bd;
+}
+  body {
+    zoom: 2;
+  }
+  
+li button{
+background: #ff0000;
+color: #f4f4f4;
+border:none;
+border-radius: 3px;
+cursor: pointer;
+padding: 6px;
+}
+.ura{
+  text-align: center;
+  justify-items: flex-start;
+  justify-content: start;
+  font-size: 20px;
+  font-family: "Segoe UI", sans-serif;
+}
+</style>
+<body>
+  <div class="ura"> Пролистните вниз что бы составить планы </div>
+<div class="container">
+<h1 class="xzxz"> Планы </h1>
+<form id="task-form">
+<input type="text" id="task-input" placeholder="Enter a task..." required />
+<button type="submit" id="addtask" >Add Task</button>
+<p id="timer">5:00</p>
+</form>
+<ul id="task-list"></ul>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const taskForm = document.getElementById("task-form");
+  const taskInput = document.getElementById("task-input");
+  const taskList = document.getElementById("task-list");
+  const timerDisplay = document.getElementById("timer");
+
+  let tasktimer; // хранит ID интервала
+  let timeleft = 5*60; // 25 минут в секундах
+  let currentTaskElement = null; // сюда запомним последнюю задачу
+
+  // добавление задачи
+  taskForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    addTask(taskInput.value);
+    taskInput.value = "";
+  });
+
+  function addTask(task) {
+    const li = document.createElement("li");
+    li.textContent = task;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", () => {
+      taskList.removeChild(li);
+      clearInterval(tasktimer); // если удалить вручную — таймер остановится
+      timerDisplay.textContent = "—";
+    });
+
+    li.appendChild(deleteButton);
+    taskList.appendChild(li);
+
+    currentTaskElement = li; // запоминаем последнюю добавленную задачу
+  }
+
+  // запуск таймера при добавлении задачи
+  document.getElementById("addtask").addEventListener("click", function () {
+    clearInterval(tasktimer); // сбрасываем предыдущий таймер
+    timeleft = 5*60;
+
+    tasktimer = setInterval(() => {
+      if (timeleft >= 0) {
+        const minutes = Math.floor(timeleft / 60);
+        const seconds = timeleft % 60;
+        timerDisplay.textContent = `${minutes}:${seconds
+          .toString()
+          .padStart(2, "0")}`;
+        timeleft--;
+      } else {
+        clearInterval(tasktimer);
+        timerDisplay.textContent = "Время вышло!";
+
+        if (currentTaskElement) {
+          currentTaskElement.remove(); // ← удаляем задачу автоматически
+        }
+
+        alert("⏰ Время вышло! Задача удалена.");
+      }
+    }, 1000);
+  });
+});
+</script>
+
+  <footer>
+    <p a="#" class="ww">Мои контакты;</p>
+    <p  a="#" class="ww">Whatssap</p>
+    <p a="#"  class="ww">Telegramm</p>
+    <p a="#"  class="ww">Instagramm</p>
+    <p a="#"  class="ww">VK</p>
+  </footer>
+
+</body>
+</html>

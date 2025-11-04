@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор</title>
+  <link rel="stylesheet" href="stylenew2.css" />
+</head>
+<body>
+  <h2>Калькулятор</h2>
+  <input type="number" id="num1" placeholder="Введите первое число">
+  <select id="operation">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">*</option>
+    <option value="/">/</option>
+  </select>
+  <input type="number" id="num2" placeholder="Введите второе число">
+  <button onclick="calculator()" class="xz">Посчитать</button>
+  <p id="result"></p>
+
+  <script>
+    function calculator() {
+      const a = Number(document.getElementById("num1").value);
+      const b = Number(document.getElementById("num2").value);
+      const operation = document.getElementById("operation").value;
+      let result;
+
+      if (operation === "+") {
+        result = a + b;
+      } else if (operation === "-") {
+        result = a - b;
+      } else if (operation === "*") {
+        result = a * b;
+      } else if (operation === "/") {
+        if (b === 0) {
+          result = "Ошибка: деление на ноль";
+        } else {
+          result = a / b;
+        }
+      } else {
+        result = "Неизвестная операция";
+      }
+
+      document.getElementById("result").textContent = "Результат: " + result;
+    }
+  </script>
+    <footer>
+    <p a="#" class="ww">Мои контакты;</p>
+    <p  a="#" class="ww">Whatssap</p>
+    <p a="#"  class="ww">Telegramm</p>
+    <p a="#"  class="ww">Instagramm</p>
+    <p a="#"  class="ww">VK</p>
+  </footer>
+</body>
+</html>
+
